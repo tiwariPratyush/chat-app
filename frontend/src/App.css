@@ -1,0 +1,1492 @@
+/* MONOCHROME MINIMALIST THEME */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    /* Absolute Monochrome */
+    --bg-main: #ffffff;
+    --bg-secondary: #f9f9f9;
+    --bg-tertiary: #f2f2f2;
+
+    --text-primary: #000000;
+    --text-secondary: #666666;
+    --text-light: #ffffff;
+
+    --accent-black: #000000;
+    --border-light: #e5e5e5;
+
+    /* Bubbles */
+    --bubble-mine: #000000;
+    --bubble-theirs: #f2f2f2;
+
+    /* Functional */
+    --danger: #ff3b30;
+    /* Subdued red for errors only */
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    height: 100vh;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+input,
+textarea {
+    font-family: inherit;
+}
+
+/* scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* --- Auth Pages (Centered, Clean) --- */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--bg-main);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 400px;
+    padding: 3rem;
+    background: var(--bg-main);
+    /* Minimal border or shadow? Reference implies very clean. */
+    /* Let's go with no border, just bold typography, maybe subtle shadow */
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05), 0 20px 40px rgba(0, 0, 0, 0.05);
+    border-radius: 32px;
+    text-align: center;
+}
+
+.auth-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.04em;
+    color: var(--text-primary);
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+.form-label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+}
+
+.form-input {
+    width: 100%;
+    padding: 1rem 1.25rem;
+    background: var(--bg-secondary);
+    border: 1px solid transparent;
+    border-radius: 16px;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    transition: border 0.2s;
+}
+
+.form-input:focus {
+    outline: none;
+    background: var(--bg-main);
+    border-color: var(--accent-black);
+    box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.05);
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 1rem;
+    background: var(--accent-black);
+    color: var(--text-light);
+    border-radius: 99px;
+    /* Pill shape */
+    font-size: 1rem;
+    font-weight: 600;
+    margin-top: 1.5rem;
+}
+
+.btn-primary:hover {
+    transform: scale(1.02);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.auth-link {
+    display: block;
+    margin-top: 1.5rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.auth-link:hover {
+    color: var(--text-primary);
+    text-decoration: underline;
+}
+
+/* --- Dashboard --- */
+.dashboard-container {
+    display: flex;
+    height: 100vh;
+    background: var(--bg-main);
+}
+
+/* Sidebar */
+.sidebar {
+    width: 320px;
+    background: var(--bg-secondary);
+    border-right: 1px solid var(--border-light);
+    display: flex;
+    flex-direction: column;
+}
+
+.user-profile {
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: transparent;
+}
+
+.avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #e0e0e0;
+    color: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 1.25rem;
+    border: 2px solid white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.username {
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.sidebar-header {
+    margin: 0.5rem 1rem;
+    padding: 0.25rem;
+    background: #e5e5e5;
+    border-radius: 99px;
+    display: flex;
+}
+
+.sidebar-header button {
+    flex: 1;
+    padding: 0.5rem;
+    border-radius: 99px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: transparent;
+}
+
+.sidebar-header button.active {
+    background: var(--bg-main);
+    color: var(--text-primary);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.sidebar-content {
+    flex: 1;
+    padding: 1rem;
+    overflow-y: auto;
+}
+
+.list-item {
+    padding: 1rem;
+    margin-bottom: 0.5rem;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: transparent;
+    transition: background 0.1s;
+}
+
+.list-item:hover {
+    background: rgba(0, 0, 0, 0.03);
+}
+
+.list-item.selected {
+    background: var(--text-primary);
+    color: var(--text-light);
+}
+
+/* When selected, subtext needs to be light */
+.list-item.selected .avatar {
+    border-color: transparent;
+}
+
+/* Chat Window */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-main);
+    position: relative;
+}
+
+.chat-header {
+    height: 90px;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.chat-header h3 {
+    font-size: 1.5rem;
+    letter-spacing: -0.03em;
+}
+
+.messages-area {
+    flex: 1;
+    padding: 2rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    /* Tight gap */
+}
+
+/* Reference Style Bubbles */
+.message-bubble {
+    max-width: 60%;
+    padding: 1rem 1.5rem;
+    border-radius: 24px;
+    font-size: 1rem;
+    line-height: 1.5;
+    position: relative;
+    /* Remove default sharp corners for modern rounded look */
+}
+
+.message-bubble.mine {
+    align-self: flex-end;
+    background: var(--bubble-mine);
+    color: var(--text-light);
+    border-bottom-right-radius: 4px;
+}
+
+.message-bubble.theirs {
+    align-self: flex-start;
+    background: var(--bubble-theirs);
+    color: var(--text-primary);
+    border-bottom-left-radius: 4px;
+}
+
+.timestamp {
+    font-size: 0.7rem;
+    margin-top: 0.5rem;
+    opacity: 0.6;
+    text-align: right;
+}
+
+/* Input Area (Pill shaped floating bottom) */
+.chat-input-area {
+    padding: 2rem;
+    width: 100%;
+}
+
+.chat-input-area form {
+    background: var(--bg-main);
+    border: 1px solid var(--text-primary);
+    border-radius: 99px;
+    padding: 0.5rem 0.5rem 0.5rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    max-width: 800px;
+    margin: 0 auto;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.chat-input-area input {
+    flex: 1;
+    border: none;
+    font-size: 1rem;
+    background: transparent;
+    color: var(--text-primary);
+}
+
+.chat-input-area input:focus {
+    outline: none;
+}
+
+.chat-input-area button[type='submit'] {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border-radius: 70%;
+    background: var(--text-primary);
+    color: var(--text-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.chat-input-area button[type='submit']:hover {
+    transform: scale(1.05);
+}
+
+.icon-btn {
+    background: transparent;
+    padding: 0.5rem;
+    border-radius: 50%;
+    color: var(--text-primary);
+}
+
+.icon-btn:hover {
+
+    color: var(--text-light);
+    background: var(--text-primary);
+}
+
+/* Modals */
+.modal-overlay {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background: var(--bg-main);
+    border: 1px solid var(--border-light);
+    border-radius: 32px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    color: var(--text-primary);
+}
+
+.close-btn {
+    color: var(--text-primary);
+}
+
+.options-menu {
+    background: var(--bg-main);
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.menu-item {
+    color: var(--text-primary);
+}
+
+.menu-item:hover {
+    background: var(--bg-secondary);
+}
+
+/* Google Button */
+.google-btn {
+    border: 1px solid var(--border-light);
+    background: white;
+}
+
+/* UI Fixes based on feedback */
+
+/* Better Search Box */
+.search-section {
+    padding: 0.5rem 0;
+}
+
+.search-form {
+    margin-bottom: 0.5rem;
+}
+
+.search-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 99px;
+    /* Pill shape */
+    border: 1px solid var(--border-light);
+    background: var(--bg-secondary);
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    transition: all 0.2s;
+}
+
+.search-input:focus {
+    background: var(--bg-main);
+    border-color: var(--text-primary);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* Fix Avatar Alignment */
+.avatar {
+    /* Ensure flex centering prevents squash */
+    flex-shrink: 0;
+}
+
+/* Ensure Chat Input Bar is centered float */
+.chat-input-area form {
+    /* Ensure it behaves like a flexible pill */
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem 0.5rem 1rem;
+}
+
+.chat-input-area input {
+    /* More breathing room */
+    padding: 0.5rem;
+}
+
+/* FINAL LAYOUT FIXES */
+
+/* Fix Profile Photo Cutoff */
+.avatar {
+    overflow: hidden;
+    /* Clips square images to circle */
+    object-position: center;
+}
+
+/* Expand Chat Window to Full Browser Area */
+.chat-input-area form {
+    max-width: 100%;
+    /* Remove 800px limit */
+    margin: 0 2rem;
+    /* Add side margins */
+    width: auto;
+}
+
+/* Telegram-like Full Width Messages */
+.message-bubble {
+    max-width: 85%;
+    /* Increase from 60% */
+}
+
+/* Ensure Chat Content spans full width */
+.messages-area {
+    width: 100%;
+    padding: 2rem 4rem;
+    /* More horizontal padding */
+}
+
+/* Adjust Sidebar to prevent shrink */
+.sidebar {
+    min-width: 320px;
+}
+
+/* FIXED PROFILE HEADER AVATAR */
+.chat-header .user-details .avatar {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    /* Force preserve width */
+    margin-right: 0.5rem;
+    border: 1px solid var(--border-light);
+}
+
+/* REVAMPED EMPTY CHAT STATE */
+.empty-chat {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    color: var(--text-secondary);
+    text-align: center;
+    background: var(--bg-main);
+}
+
+.empty-chat h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+.empty-chat p {
+    font-size: 1rem;
+    max-width: 300px;
+    line-height: 1.5;
+}
+
+/* REVAMPED EDIT PROFILE MODAL */
+.modal-content {
+    width: 100%;
+    max-width: 420px;
+    padding: 2.5rem;
+    border-radius: 32px;
+    background: #ffffff;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    position: relative;
+    color: black;
+}
+
+.profile-edit-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.avatar-edit {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    margin-bottom: 1rem;
+}
+
+.avatar-edit .avatar-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.avatar-edit .upload-btn {
+    position: absolute;
+    bottom: 0px;
+    right: 0px;
+    background: black;
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: 2px solid white;
+}
+
+.modal-content h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+}
+
+.modal-content .form-group {
+    text-align: left;
+    margin-bottom: 1.5rem;
+}
+
+.modal-content .form-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.modal-content .form-input,
+.modal-content textarea {
+    width: 100%;
+    padding: 1rem;
+    border-radius: 16px;
+    border: 1px solid #e5e5e5;
+    background: #f9f9f9;
+    font-size: 1rem;
+    resize: none;
+    font-family: inherit;
+}
+
+.modal-content .form-input:focus,
+.modal-content textarea:focus {
+    background: white;
+    border-color: black;
+    outline: none;
+}
+
+.modal-content .btn-primary {
+    background: black;
+    color: white;
+    border-radius: 99px;
+    padding: 1rem;
+    width: 100%;
+    font-weight: 600;
+    margin-top: 1rem;
+}
+
+.close-btn {
+    position: absolute;
+    top: 1.5rem;
+    left: 1.5rem;
+    /* Left align close button style */
+    background: #f2f2f2;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    right: auto;
+    /* Reset */
+    color: black;
+}
+
+/* --- FINAL UI POLISH (Avatars, Modal, Layout) --- */
+
+/* Message Rows for Avatar Alignment */
+.message-row {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-end;
+    margin-bottom: 0.5rem;
+    max-width: 85%;
+}
+
+.message-row.mine {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+}
+
+.message-row.theirs {
+    align-self: flex-start;
+}
+
+/* Chat Avatars */
+.message-avatar {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    margin-bottom: 4px;
+    /* Align with bottom of bubble */
+}
+
+.message-avatar img,
+.message-avatar .avatar-placeholder {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.message-avatar .avatar-placeholder {
+    background: #e0e0e0;
+    color: black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+/* Fix Bubble Max Width inside Row */
+.message-bubble {
+    max-width: 100%;
+    /* Let row control width */
+}
+
+/* Edit Profile Modal Polish */
+.modal-overlay {
+    background: rgba(0, 0, 0, 0.5);
+    /* Darker backdrop */
+}
+
+.modal-content {
+    background: #ffffff;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    border: 1px solid #f0f0f0;
+    padding: 3rem 2rem;
+    max-width: 400px;
+    width: 90%;
+}
+
+.modal-content h2 {
+    font-size: 1.75rem;
+    margin-bottom: 2rem;
+    letter-spacing: -0.02em;
+}
+
+.profile-edit-header {
+    margin-bottom: 2.5rem;
+}
+
+.avatar-edit {
+    width: 120px;
+    height: 120px;
+}
+
+.avatar-edit .upload-btn {
+    width: 40px;
+    height: 40px;
+    background: black;
+    border: 3px solid white;
+}
+
+/* Input Styles in Modal */
+.modal-content .form-label {
+    margin-bottom: 0.75rem;
+    font-size: 0.95rem;
+}
+
+.modal-content .form-input,
+.modal-content textarea {
+    background: #f5f5f5;
+    border: 1px solid transparent;
+    padding: 1.25rem;
+    border-radius: 20px;
+    font-size: 1rem;
+}
+
+.modal-content .form-input:focus,
+.modal-content textarea:focus {
+    background: white;
+    border-color: black;
+    box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Fix "Send Out of Bound" */
+/* Ensure Messages Area has padding at bottom so last message clears input bar */
+.messages-area {
+    padding-bottom: 120px;
+    /* Large padding for floating input */
+}
+
+/* Ensure Input Bar sits on top */
+.chat-input-area {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(to top, rgba(255, 255, 255, 1) 50%, rgba(255, 255, 255, 0));
+    padding: 2rem;
+    z-index: 20;
+}
+
+/* Note: Since we made input absolute, we need to ensure messages-area takes full height */
+.main-content {
+    position: relative;
+    /* ensure height is constraint */
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* --- ROBUST LAYOUT FIXES (Step 274 Request) --- */
+
+/* 1. Fix "Send Out of Bound" */
+/* Relative container for absolute positioning */
+.chat-window {
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Scrollable area must yield space for header and footer */
+.messages-area {
+    flex: 1;
+    overflow-y: auto;
+    padding-bottom: 120px;
+    /* Space for the floating input */
+    padding-top: 20px;
+    width: 100%;
+}
+
+/* Floating Input Bar fixed at bottom of chat window */
+.chat-input-area {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 50;
+    background: linear-gradient(to top, rgba(255, 255, 255, 1) 80%, rgba(255, 255, 255, 0));
+    padding: 2rem;
+    pointer-events: none;
+    /* Let clicks pass through gradient area */
+}
+
+/* Re-enable pointer events for the form itself */
+.chat-input-area form {
+    pointer-events: auto;
+    background: #ffffff;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* 2. Fix Friend Profile Photo "Out of Range" */
+/* Header must be top of flex column, z-index high */
+.chat-header {
+    flex-shrink: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    width: 100%;
+    position: relative;
+    /* Stays in flow but z-indexed */
+}
+
+/* Ensure avatar is visible */
+.chat-header .user-details .avatar {
+    overflow: hidden;
+    min-width: 48px;
+    min-height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.chat-header .user-details .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* 3. Edit Profile Section Polish */
+/* Ensure modal doesn't inherit weird alignments */
+.modal-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2.5rem;
+    color: var(--text-primary);
+}
+
+.profile-edit-header {
+    margin-bottom: 2rem;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.avatar-edit {
+    width: 110px;
+    height: 110px;
+    margin-bottom: 1rem;
+    position: relative;
+}
+
+.avatar-edit .avatar-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #fff;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.avatar-edit .upload-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #000;
+    color: #fff;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid #fff;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.avatar-edit .upload-btn:hover {
+    transform: scale(1.1);
+}
+
+/* Inputs in Modal */
+.modal-content .form-group {
+    width: 100%;
+    margin-bottom: 1.25rem;
+}
+
+.modal-content .form-label {
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #333;
+}
+
+.modal-content .form-input,
+.modal-content textarea {
+    width: 100%;
+    padding: 1rem;
+    border-radius: 12px;
+    background: #f7f7f7;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+}
+
+.modal-content .form-input:focus,
+.modal-content textarea:focus {
+    background: #fff;
+    border-color: #000;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+}
+
+
+/* Final Polish: Avatar Placeholder */
+.avatar-placeholder {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #e0e0e0;
+    color: black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.avatar-placeholder.large {
+    font-size: 3rem;
+}
+
+/* CRITICAL FIX: Prevent Chat Window Collapse */
+.chat-window {
+    width: 100%;
+    /* Force full width in flex container */
+}
+
+/* Ensure Input Form actually fills the available space */
+.chat-input-area form {
+    width: 100%;
+    max-width: none;
+    margin: 0 auto;
+    /* Center it if padding exists */
+    box-sizing: border-box;
+}
+
+/* Adjust padding for input area wrapper */
+.chat-input-area {
+    width: 100%;
+    padding: 2rem;
+    /* Keep padding */
+    box-sizing: border-box;
+}
+
+/* Ensure bubbles are stacked vertically with gap since we removed rows */
+.messages-area {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+/* Ensure bubbles didn't lose max-width behavior */
+.message-bubble {
+    max-width: 70%;
+    margin-bottom: 0.25rem;
+}
+
+/* --- TELEGRAM STYLE INPUT STRUCTURE --- */
+
+/* Reset Form Styles (Remove old pill look from form tag) */
+.chat-input-area form.chat-form {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    width: 100%;
+}
+
+/* New Input Wrapper (The Pill) */
+.input-wrapper {
+    flex: 1;
+    background: #ffffff;
+    border: 1px solid #000000;
+    border-radius: 99px;
+    padding: 0.75rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.input-wrapper input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    font-size: 1rem;
+    padding: 0;
+}
+
+.input-wrapper input:focus {
+    outline: none;
+}
+
+/* Actions (Paperclip) inside wrapper */
+.chat-input-actions {
+    display: flex;
+    align-items: center;
+}
+
+/* Send Button (Separate Circle) */
+.send-btn {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #000000;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s;
+}
+
+.send-btn:hover {
+    transform: scale(1.05);
+}
+
+
+/* FINAL LAYOUT TUNING */
+
+/* Center the chat content while using full width */
+.messages-area {
+    align-items: center;
+    /* Centers the flex column items if they aren't full width? No, alignment is per bubble */
+    /* actually, we want the bubbles to touch the sides or be bounded? 
+       Standard chat: Left aligned Left bubble, Right aligned Right bubble. 
+       Container filling space. */
+    padding: 2rem 10%;
+    /* Add percent padding for large screens */
+}
+
+/* On smaller screens, reduce padding */
+@media (max-width: 768px) {
+    .messages-area {
+        padding: 2rem 1rem;
+    }
+}
+
+/* Constrain the input bar width for aesthetics */
+.chat-input-area form {
+    width: 100%;
+    max-width: 900px;
+    /* Optimal reading width */
+    margin: 0 auto;
+    border: 1.5px solid #000;
+    /* Thicker border as seen in screenshot */
+    padding: 0.75rem 0.75rem 0.75rem 1.5rem;
+    /* slightly larger padding */
+}
+
+/* Make the send button pitch black */
+.chat-input-area button[type='submit'] {
+    background: #000;
+    width: 44px;
+    height: 44px;
+}
+
+/* Ensure Chat Window takes available space */
+.chat-window {
+    width: 100%;
+    flex: 1;
+}
+
+/* Remove any stale constraints */
+.chat-input-area {
+    width: 100%;
+    max-width: none;
+}
+
+/* FULL WIDTH EXPANSION (Override previous tuning) */
+
+/* Allow messages to span full width again */
+.messages-area {
+    padding: 2rem 4rem;
+    /* Restore spacious but full width padding */
+}
+
+/* Remove max-width on input form to let it stretch */
+.chat-input-area form {
+    max-width: none;
+    /* Remove 900px limit */
+    margin: 0;
+    /* Align with padding */
+    width: 100%;
+    margin-right: 0;
+}
+
+/* Ensure container allows full width */
+.chat-input-area {
+    padding: 2rem 4rem;
+    /* Match messages area padding */
+    width: 100%;
+}
+
+/* FINAL POLISH: Header & Input */
+
+.chat-header h3 {
+    font-size: 2rem;
+    /* Larger to match screenshot */
+    font-weight: 800;
+    /* Extra bold */
+    margin: 0;
+}
+
+/* Ensure nice alignment of header text */
+.chat-header .user-details {
+    display: flex;
+    align-items: center;
+}
+
+/* Force Input Border Black */
+.chat-input-area form {
+    border-color: #000000 !important;
+    border-width: 2px !important;
+    /* Make it undeniably evident */
+}
+
+/* --- FINAL LAYOUT STABILITY FIX --- */
+/* Restore flex layout for proper spacing, remove broken absolute positioning */
+
+.chat-window {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.messages-area {
+    flex: 1;
+    /* Take remaining space */
+    overflow-y: auto;
+    padding-bottom: 2rem;
+    /* Normal padding */
+    padding-top: 1rem;
+    width: 100%;
+}
+
+/* Make input area a normal flex child at bottom */
+.chat-input-area {
+    position: relative;
+    /* Not absolute */
+    bottom: auto;
+    left: auto;
+    width: 100%;
+    background: transparent;
+    padding: 2rem;
+    z-index: 10;
+    pointer-events: auto;
+    /* Ensure clickable */
+    flex-shrink: 0;
+    /* Prevent shrinking */
+}
+
+/* Ensure the pill form is centered and floating */
+.chat-input-area form {
+    background: #ffffff;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    max-width: 800px;
+    /* Or 100% if full width desired, keeping 100% based on recent change */
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Message Bubble tweaks */
+.message-bubble {
+    max-width: 85%;
+}
+
+
+/* --- FINAL WIDTH EXPANSION --- */
+/* Ensure the input form takes full available width */
+
+.chat-input-area form {
+    max-width: 100% !important;
+    /* Force full width, overriding 800px */
+    width: 100% !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    /* Optional: remove pill radius if full width looks better squared, or keep it */
+    /* Let's keep pill shape but allow full expansion, maybe add small side margins if preferred, 
+       but user said "cover empty screen", so 100% is safer */
+    border-radius: 20px !important;
+    /* Slight rounded corners but full width */
+}
+
+/* Ensure container allows expansion */
+.chat-input-area {
+    padding: 2rem 2rem;
+    /* Keep padding */
+    width: 100%;
+}
+
+
+/* --- EDGE TO EDGE INPUT --- */
+
+.chat-input-area {
+    padding: 1rem 1rem !important;
+    /* Minimal padding */
+    width: 100%;
+}
+
+.chat-input-area form {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    border-radius: 99px !important;
+    /* Keep pill shape */
+}
+
+/* If user wants TRUE edge-to-edge bar (squared) */
+/*
+.chat-input-area {
+    padding: 1rem 0 !important;
+}
+.chat-input-area form {
+    border-radius: 0 !important;
+    border-bottom: none;
+    border-left: none;
+    border-right: none;
+}
+*/
+
+/* --- FORCE FULL WIDTH MESSAGE AREA --- */
+.messages-area {
+    width: 100% !important;
+    max-width: none !important;
+    padding-left: 1rem !important;
+    /* Reduce padding to use screen space */
+    padding-right: 1rem !important;
+    flex: 1 !important;
+    /* Ensure it grows */
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+.chat-window {
+    width: 100% !important;
+    max-width: none !important;
+}
+
+/* --- STEP 348: FORCE WIDE CHAT LAYOUT --- */
+.main-content {
+    min-width: 1100px !important;
+    /* Ensure it acts as a flex item that can grow but maintains this base width */
+    flex: 1 0 auto !important;
+}
+
+/* Allow scrolling if viewport is smaller than 320+1100 */
+.dashboard-container {
+    overflow-x: auto !important;
+    overflow-y: hidden;
+    /* Main vertical scroll is inside components */
+}
+
+/* Ensure children definitely fill this new wide space */
+.chat-window,
+.messages-area,
+.chat-input-area,
+.chat-header {
+    width: 100% !important;
+    box-sizing: border-box;
+    /* Prevent padding from adding to width */
+}
+
+/* --- STABLE OPTIONS MENU --- */
+.options-menu {
+    position: absolute;
+    /* Take out of flow */
+    top: 100%;
+    /* Below button */
+    right: 0;
+    z-index: 100;
+    /* Ensure on top */
+    min-width: 150px;
+}
+
+/* Ensure container has relative positioning for reliable absolute placement */
+.chat-header .icon-btn {
+    position: relative;
+}
+
+/* Wait, the container div already has relative, but let's be sure. */
+
+
+/* --- PROFILE EDIT ALIGNMENT --- */
+.profile-edit-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+}
+
+.avatar-edit {
+    margin: 0 auto 1rem auto;
+    /* Horizontally center */
+    display: flex;
+    justify-content: center;
+}
+
+.modal-content {
+    align-items: center;
+    /* Flex align center */
+}
+
+
+/* --- CENTER MODAL FIX --- */
+.modal-overlay {
+    position: fixed;
+    /* Ensure it covers viewport */
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    /* Ensure on top of everything */
+}
+
+.modal-content {
+    /* Reset margins if any were interfering */
+    margin: 0 !important;
+    position: relative;
+    /* Ensure sizing is reasonable */
+    max-width: 420px;
+    width: 90%;
+}
+
+/* --- OPTIONS MENU FIXES --- */
+.options-menu {
+    background-color: #ffffff !important;
+    border: 1px solid #e5e5e5;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    padding: 0.5rem 0;
+    overflow: hidden;
+}
+
+.menu-item {
+    width: 100%;
+    text-align: left;
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+    color: #000000 !important;
+    /* Force black text */
+    background: transparent;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: background 0.1s;
+}
+
+.menu-item:hover {
+    background-color: #f2f2f2 !important;
+    /* Light gray hover */
+    color: #000000 !important;
+    /* Keep text black */
+}
+
+/* --- CROSS BUTTON BLACK FIX --- */
+.close-btn {
+    background: #000000 !important;
+    color: #ffffff !important;
+    border: 2px solid #ffffff;
+    /* Add white border for visibility if on dark, though modal is white */
+    /* Remove white border if not needed, but nice for contrast */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* --- FINAL CROSS BUTTON REFINEMENT --- */
+.close-btn {
+    width: 36px !important;
+    height: 36px !important;
+    background: #000000 !important;
+    color: #ffffff !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: none !important;
+    /* Clean black circle */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    /* Subtle lift */
+    transition: transform 0.2s ease;
+}
+
+.close-btn:hover {
+    transform: scale(1.1);
+    background: #333333 !important;
+    /* Dark grey hover */
+}
+
+/* --- ENSURE CROSS IS WHITE --- */
+.close-btn svg {
+    color: #ffffff !important;
+    stroke: #ffffff !important;
+    width: 20px;
+    height: 20px;
+}
+
+/* --- ULTIMATE CROSS VISIBILITY FIX --- */
+.close-btn {
+    /* Ensure flex centering is absolutely locking the icon in place */
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.close-btn svg {
+    /* Force dimensions */
+    width: 20px !important;
+    height: 20px !important;
+    min-width: 20px !important;
+    min-height: 20px !important;
+
+    /* Force Color */
+    color: #ffffff !important;
+    stroke: #ffffff !important;
+}
+
+/* Deep target internal SVG lines for Lucide */
+.close-btn svg line,
+.close-btn svg path,
+.close-btn svg polyline {
+    stroke: #ffffff !important;
+    vector-effect: non-scaling-stroke;
+    /* Prevent scaling issues */
+}
