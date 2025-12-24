@@ -104,6 +104,19 @@ async def websocket_endpoint(websocket: WebSocket, friend_id: int, token: str):
                 attachment_url = message_data.get("attachment_url")
                 msg_type = message_data.get("message_type", MessageType.TEXT)
                 
+                # WebRTC Signaling
+                if msg_type == "signal":
+                    # Forward signal to friend directly, do not save to DB
+                    signal_data = {
+                        "sender_id": user.id,
+                        "receiver_id": friend_id,
+                        "content": content, # This will be the SDP offer/answer/candidate JSON string
+                        "message_type": "signal",
+                        "timestamp": datetime.utcnow().isoformat()
+                    }
+                    await manager.send_personal_message(json.dumps(signal_data), friend_id)
+                    continue
+
                 new_message = Message(
                     sender_id=user.id, 
                     receiver_id=friend_id, 
